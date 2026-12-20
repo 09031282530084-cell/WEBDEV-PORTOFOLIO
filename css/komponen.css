@@ -1,0 +1,157 @@
+/* Komponen antarmuka yang konsisten: tombol, tema, kartu terpadu, dialog, formulir, dan tombol progres */
+
+.tombol, .tombol-filter, .tombol-menu {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: var(--target-sentuh); padding: 0 22px;
+  font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
+  color: var(--teks); background: var(--latar); border: var(--garis); border-radius: var(--sudut-penuh);
+}
+.tombol { background: var(--aksen); box-shadow: var(--bayangan); }
+.tombol:hover { background: var(--aksen-muda); }
+.tombol:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--teks); }
+.tombol.sekunder { background: var(--latar); }
+.tombol.kecil { min-height: 38px; padding: 0 16px; font-size: 0.9rem; }
+.tombol-filter[aria-pressed="true"] { background: var(--aksen); }
+.tombol-menu { display: none; background: var(--aksen-muda); }
+
+/* Pemilih tema */
+.pemilih-tema { display: flex; }
+.titik-tema { position: relative; width: 40px; height: 40px; padding: 0; border: 0; background: none; cursor: pointer; }
+.titik-tema::before {
+  content: ""; position: absolute; inset: 7px;
+  background: var(--warna-titik); border: var(--garis); border-radius: 50%;
+}
+.titik-tema[aria-pressed="true"]::before { box-shadow: 0 0 0 3px var(--latar), 0 0 0 5px var(--teks); }
+.titik-tema[data-tema="pink"] { --warna-titik: #f7a9c0; }
+.titik-tema[data-tema="lilac"] { --warna-titik: #c9aef0; }
+.titik-tema[data-tema="peach"] { --warna-titik: #ffbf9c; }
+
+/* Foto utama */
+.bingkai-foto { position: relative; isolation: isolate; justify-self: center; width: min(230px, 58vw); margin: 0; }
+.bingkai-foto::before {
+  content: ""; position: absolute; z-index: -1; left: -30%; right: -30%; top: 18%; aspect-ratio: 1;
+  background: var(--aksen-muda); border: 3px dashed var(--aksen); border-radius: 50%;
+}
+.tombol-foto { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; transition: transform 0.2s; }
+.tombol-foto:hover { transform: scale(1.03); }
+.tombol-foto:active { transform: scale(0.98); }
+.tombol-foto img { display: block; width: 100%; height: auto; filter: drop-shadow(5px 6px 0 var(--aksen)); }
+
+.lencana-foto {
+  position: absolute; right: -12px; bottom: -12px; padding: 4px 10px;
+  font-size: 1.4rem; line-height: 1.3; background: var(--aksen-kedua);
+  border: var(--garis); border-radius: 14px; transform: rotate(-6deg);
+}
+
+.kamera { position: absolute; left: 42.3%; top: 28.9%; width: 0; height: 0; pointer-events: none; }
+.kilat {
+  position: absolute; width: 74px; height: 74px; margin: -37px 0 0 -37px; opacity: 0; border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, rgba(255, 255, 255, 0.9) 25%, rgba(255, 214, 230, 0) 70%);
+}
+.bunyi {
+  position: absolute; left: 34px; bottom: 30px; padding: 0 10px; opacity: 0; white-space: nowrap;
+  font-family: var(--font-aksen); font-size: 1.35rem; color: var(--aksen-tua);
+  background: var(--putih); border: var(--garis); border-radius: 12px; transform: rotate(-6deg);
+}
+
+/* Label keahlian & pendidikan */
+.subjudul { margin: 0 0 10px; font-size: 1.15rem; }
+.daftar-label { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
+.daftar-label li {
+  padding: 3px 14px; font-weight: 600; font-size: 0.92rem;
+  background: var(--aksen-muda); border: 2px solid var(--aksen); border-radius: var(--sudut-penuh);
+  transition: transform 0.15s, background 0.15s;
+}
+.daftar-label li:hover { background: var(--aksen); transform: translateY(-2px); }
+.daftar-pendidikan { margin: 0; padding-left: 20px; color: var(--teks-sekunder); }
+
+/* Kisi & komponen .kartu terpadu (dipakai untuk proyek, catatan web, dan pengalaman) */
+.baris-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.kisi-kartu { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 24px; align-items: stretch; }
+.kartu {
+  position: relative; display: flex; flex-direction: column;
+  padding: 22px 24px; background: var(--putih);
+  border: var(--garis); border-radius: 18px; box-shadow: 5px 5px 0 var(--aksen);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.kartu:nth-child(3n+2) { background: var(--aksen-kedua); }
+.kartu:nth-child(3n) { background: var(--aksen-muda); }
+.kartu:hover { transform: translateY(-4px); box-shadow: 7px 8px 0 var(--aksen); }
+.kartu::before {
+  content: ""; position: absolute; top: -10px; left: 50%; z-index: 2; width: 64px; height: 18px;
+  background: color-mix(in srgb, var(--aksen) 75%, transparent); border-radius: 4px; transform: translateX(-50%);
+}
+.kartu:nth-child(3n+2)::before { background: color-mix(in srgb, var(--aksen-tua) 35%, transparent); }
+
+.kartu h3 { font-size: 1.25rem; }
+.peran-kartu { margin: 4px 0 0; font-weight: 700; color: var(--aksen-tua); }
+.tahun-kartu { margin: 2px 0 10px; font-family: var(--font-aksen); font-size: 1.2rem; color: var(--teks-sekunder); }
+.deskripsi-kartu { margin: 6px 0 14px; font-size: 0.95rem; }
+.daftar-poin { margin: 0; padding-left: 18px; font-size: 0.95rem; }
+.kartu .daftar-label { margin-bottom: 16px; padding-left: 0; }
+.kartu .daftar-label li { background: var(--putih); font-size: 0.85rem; }
+.tautan-kartu { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.gambar-kartu {
+  display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+  margin-bottom: 14px; border: var(--garis); border-radius: 10px;
+}
+
+/* Prestasi */
+.daftar-prestasi { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.daftar-prestasi li { position: relative; padding-left: 22px; }
+.daftar-prestasi li::before {
+  content: ""; position: absolute; left: 0; top: 0.62em;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--aksen); border: 2px solid var(--teks);
+}
+
+/* Kontak & formulir */
+.alamat-kontak { font-style: normal; margin-top: 18px; }
+.daftar-kontak { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.baris-kontak { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-weight: 700; }
+.baris-kontak a { overflow-wrap: anywhere; }
+.label-kontak { min-width: 86px; font-family: var(--font-judul); font-weight: 500; color: var(--teks-sekunder); }
+
+.formulir-kontak {
+  display: grid; gap: 14px; padding: 22px 24px;
+  background: var(--putih); border: var(--garis); border-radius: 18px; box-shadow: 5px 5px 0 var(--aksen);
+}
+.bidang-form { display: grid; gap: 4px; }
+.bidang-form label { font-weight: 700; font-size: 0.95rem; }
+.bidang-form input, .bidang-form textarea {
+  width: 100%; padding: 10px 14px; font: inherit; color: var(--teks);
+  background: var(--latar); border: var(--garis); border-radius: 12px;
+}
+.bidang-form input[aria-invalid="true"], .bidang-form textarea[aria-invalid="true"] {
+  border-color: var(--galat);
+}
+.pesan-galat { min-height: 1.2em; font-size: 0.85rem; font-weight: 700; color: var(--galat); }
+.status-form { margin: 0; font-size: 0.92rem; font-weight: 700; color: var(--aksen-tua); }
+
+/* Dialog detail proyek */
+.dialog-proyek {
+  width: min(620px, 92vw); padding: 0; color: var(--teks);
+  background: var(--latar); border: var(--garis); border-radius: 20px; box-shadow: 6px 6px 0 var(--teks);
+}
+.dialog-proyek::backdrop { background: rgba(47, 36, 71, 0.45); backdrop-filter: blur(2px); }
+.isi-dialog { padding: 24px 26px; }
+.kepala-dialog { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 12px; }
+.subjudul-dialog { margin: 14px 0 8px; font-size: 1.05rem; }
+.daftar-poin-dialog { margin: 0 0 12px; padding-left: 20px; font-size: 0.95rem; }
+
+/* Tombol kembali ke atas dengan cincin progres scroll */
+.tombol-atas {
+  position: fixed; right: 20px; bottom: 20px; z-index: 20;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px; padding: 0;
+  font-family: var(--font-judul); font-size: 1.2rem; font-weight: 700;
+  color: var(--teks); border: var(--garis); border-radius: 50%;
+  background:
+    radial-gradient(closest-side, var(--latar) 74%, transparent 76%),
+    conic-gradient(var(--aksen-tua) var(--progres-baca), var(--aksen-muda) 0);
+  box-shadow: var(--bayangan); cursor: pointer;
+  transition: transform 0.15s;
+}
+.tombol-atas[hidden] { display: none; }
+.tombol-atas:hover { transform: translateY(-2px); }
+.tombol-atas:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--teks); }

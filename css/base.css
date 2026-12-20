@@ -1,0 +1,64 @@
+/* Variabel desain, reset gaya bawaan, dan aturan tipografi dasar */
+:root {
+  --latar: #fff6f8;
+  --aksen-muda: #ffe3ea;
+  --aksen: #f7a9c0;
+  --aksen-tua: #a44564;
+  --aksen-kedua: #eee3fa;
+  --teks: #4a2d3b;
+  --teks-sekunder: #7c5c6a;
+  --putih: #ffffff;
+  --galat: #b91c1c;
+
+  --garis: 2px solid var(--teks);
+  --garis-putus: 2px dashed var(--aksen);
+  --sudut-penuh: 999px;
+  --bayangan: 3px 3px 0 var(--teks);
+
+  --lebar-maks: 1040px;
+  --jarak-sisi: 6vw;
+  --tinggi-bilah: 72px;
+  --target-sentuh: 44px;
+  --progres-baca: 0%;
+
+  --font-judul: "Fredoka", sans-serif;
+  --font-isi: "Nunito", sans-serif;
+  --font-aksen: "Caveat", cursive;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--tinggi-bilah) + 12px);
+}
+
+body {
+  margin: 0;
+  padding-bottom: 6vh;
+  color: var(--teks);
+  font-family: var(--font-isi);
+  line-height: 1.7;
+  background-color: var(--latar);
+  background-image: radial-gradient(var(--aksen-muda) 2.5px, transparent 2.5px);
+  background-size: 32px 32px;
+}
+
+img { max-width: 100%; }
+h1, h2, h3, h4 { margin: 0; font-family: var(--font-judul); font-weight: 600; line-height: 1.25; }
+a { color: var(--aksen-tua); }
+:focus-visible { outline: 3px solid var(--teks); outline-offset: 3px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+.lompat {
+  position: absolute; left: 12px; top: -80px; z-index: 30;
+  padding: 10px 18px; font-weight: 700; color: var(--teks);
+  background: var(--aksen); border: var(--garis); border-radius: var(--sudut-penuh);
+}
+.lompat:focus { top: 12px; }
+
+.catatan-js { margin: 0; padding: 12px var(--jarak-sisi); text-align: center; background: var(--aksen-muda); }
