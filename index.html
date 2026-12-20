@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portofolio Olivia Dwi Lestari Jeniferiska, mahasiswa Sistem Informasi Universitas Sriwijaya.">
+  <meta name="theme-color" content="#fff6f8">
+  <meta property="og:title" content="Olivia Dwi Lestari Jeniferiska">
+  <meta property="og:description" content="Portofolio mahasiswa Sistem Informasi Universitas Sriwijaya. Proyek pengembangan web, pembelajaran teknis, dan pengalaman organisasi.">
+  <meta property="og:type" content="website">
+  <title>Olivia Dwi Lestari Jeniferiska | Portofolio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎀%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema-awal.js"></script>
+</head>
+<body>
+  <a class="lompat" href="#konten">Lompat ke konten utama</a>
+
+  <header class="bilah-atas">
+    <a class="merek" href="#beranda">olivia</a>
+    <div class="pemilih-tema" role="group" aria-label="Pilih tema warna website">
+      <button type="button" class="titik-tema" data-tema="pink" aria-label="Tema pink" aria-pressed="true"></button>
+      <button type="button" class="titik-tema" data-tema="lilac" aria-label="Tema lilac" aria-pressed="false"></button>
+      <button type="button" class="titik-tema" data-tema="peach" aria-label="Tema peach" aria-pressed="false"></button>
+    </div>
+    <button type="button" class="tombol-menu" id="tombolMenu" aria-expanded="false" aria-controls="navigasiUtama">Menu</button>
+    <nav id="navigasiUtama" class="navigasi" aria-label="Navigasi utama">
+      <a href="#tentang">Tentang</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#pembelajaran">Catatan Web</a>
+      <a href="#pengalaman">Pengalaman</a>
+      <a href="#prestasi">Prestasi</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </header>
+
+  <main id="konten">
+    <noscript><p class="catatan-js">Website ini menggunakan JavaScript untuk menampilkan proyek, pengalaman, dan interaksi halaman. Aktifkan JavaScript di browser Anda.</p></noscript>
+
+    <section id="beranda" class="utama" aria-labelledby="judul-beranda">
+      <div class="utama-teks">
+        <p class="sapaan">Halo, selamat datang di portofolio saya</p>
+        <h1 id="judul-beranda">Olivia Dwi Lestari Jeniferiska <span aria-hidden="true">🎀</span></h1>
+        <p class="utama-ringkasan">Mahasiswa Sistem Informasi Universitas Sriwijaya yang sedang mendalami pengembangan antarmuka web yang bersih dan responsif, serta aktif di organisasi seni dan kewirausahaan.</p>
+        <div class="baris-tombol">
+          <a class="tombol" href="#proyek">Lihat Proyek</a>
+          <a class="tombol sekunder" href="#tentang">Tentang Saya</a>
+        </div>
+      </div>
+      <figure class="bingkai-foto">
+        <button type="button" class="tombol-foto" id="tombolFoto" aria-label="Klik foto untuk efek kilat kamera">
+          <img src="img/foto.png" alt="Foto Olivia mengenakan bando pink sambil memegang gantungan kunci kamera" width="227" height="456">
+          <span class="kamera" aria-hidden="true">
+            <span class="kilat"></span>
+            <span class="bunyi">cekrek!</span>
+          </span>
+        </button>
+        <span class="lencana-foto" aria-hidden="true">📷</span>
+      </figure>
+    </section>
+
+    <section id="tentang" class="bagian ungkap" aria-labelledby="judul-tentang">
+      <h2 id="judul-tentang">Tentang Saya</h2>
+      <div class="dua-kolom">
+        <div>
+          <p>Perkenalkan, saya Olivia Dwi Lestari Jeniferiska, biasa disapa Olivia. Saat ini saya menempuh pendidikan S1 Sistem Informasi di Fakultas Ilmu Komputer, Universitas Sriwijaya (angkatan 2025, kelas reguler Indralaya).</p>
+          <p>Di luar perkuliahan, saya aktif mengikuti organisasi himpunan dan unit kegiatan seni di kampus. Selain itu, saya mengelola rintisan usaha sendiri bernama Owithy Business serta membantu mempromosikan dan mengelola media sosial usaha kuliner keluarga, Princess Kitchen.</p>
+          <p>Ketertarikan saya pada bidang pengembangan web berangkat dari keinginan untuk membuat media digital yang bermanfaat. Saat ini kemampuan pengembangan web saya masih dalam proses belajar dan terus saya asah melalui berbagai latihan proyek agar kelak mampu membangun website yang profesional.</p>
+        </div>
+        <div>
+          <h3 class="subjudul">Keahlian &amp; Minat</h3>
+          <ul class="daftar-label" id="daftarKeahlian"></ul>
+          <h3 class="subjudul">Riwayat Pendidikan</h3>
+          <ul class="daftar-pendidikan" id="daftarSekolah"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyek" class="bagian ungkap" aria-labelledby="judul-proyek">
+      <h2 id="judul-proyek">Proyek Web</h2>
+      <div class="kisi-kartu" id="daftarProyek"></div>
+    </section>
+
+    <section id="pembelajaran" class="bagian ungkap" aria-labelledby="judul-pembelajaran">
+      <h2 id="judul-pembelajaran">Tentang Pekerjaan Web</h2>
+      <p class="pengantar-bagian">Mengerjakan proyek <strong>Kost Ku</strong> dan <strong>Website Pulse</strong> memberikan banyak pemahaman teknis mengenai bagaimana merancang tampilan web dari dasar.</p>
+      <div class="kisi-kartu" id="daftarPembelajaran"></div>
+    </section>
+
+    <section id="pengalaman" class="bagian ungkap" aria-labelledby="judul-pengalaman">
+      <h2 id="judul-pengalaman">Pengalaman Organisasi &amp; Usaha</h2>
+      <div class="baris-filter" role="group" aria-label="Filter pengalaman">
+        <button type="button" class="tombol-filter" data-filter="semua" aria-pressed="true">Semua</button>
+        <button type="button" class="tombol-filter" data-filter="kampus" aria-pressed="false">Kampus</button>
+        <button type="button" class="tombol-filter" data-filter="usaha" aria-pressed="false">Usaha</button>
+        <button type="button" class="tombol-filter" data-filter="sekolah" aria-pressed="false">Sekolah</button>
+      </div>
+      <p class="sr-only" id="infoFilter" role="status"></p>
+      <div class="kisi-kartu" id="daftarPengalaman"></div>
+    </section>
+
+    <section id="prestasi" class="bagian ungkap" aria-labelledby="judul-prestasi">
+      <h2 id="judul-prestasi">Prestasi &amp; Sertifikasi</h2>
+      <ul class="daftar-prestasi" id="daftarPrestasi"></ul>
+    </section>
+
+    <section id="kontak" class="bagian ungkap" aria-labelledby="judul-kontak">
+      <h2 id="judul-kontak">Kontak</h2>
+      <div class="dua-kolom">
+        <div>
+          <p>Tertarik berdiskusi mengenai proyek pengembangan web, kegiatan organisasi, atau peluang belajar bersama? Silakan hubungi saya melalui tautan langsung maupun formulir pesan di samping.</p>
+          <address class="alamat-kontak">
+            <ul class="daftar-kontak">
+              <li class="baris-kontak">
+                <span class="label-kontak">Email</span>
+                <a id="teksEmail" href="mailto:peningpalak32@gmail.com">peningpalak32@gmail.com</a>
+                <button type="button" class="tombol kecil" id="tombolSalin">Salin Email</button>
+                <span class="sr-only" id="statusSalin" role="status"></span>
+              </li>
+              <li class="baris-kontak">
+                <span class="label-kontak">Instagram</span>
+                <a href="https://instagram.com/oliviajnfrska_" target="_blank" rel="noopener noreferrer">@oliviajnfrska_</a>
+              </li>
+              <li class="baris-kontak">
+                <span class="label-kontak">GitHub</span>
+                <a href="https://github.com/09031282530084-cell" target="_blank" rel="noopener noreferrer">09031282530084-cell</a>
+              </li>
+            </ul>
+          </address>
+        </div>
+
+        <form class="formulir-kontak" id="formulirKontak" novalidate>
+          <div class="bidang-form">
+            <label for="inputNama">Nama Lengkap</label>
+            <input type="text" id="inputNama" name="nama" placeholder="Masukkan nama Anda" required>
+            <span class="pesan-galat" id="galatNama" aria-live="polite"></span>
+          </div>
+          <div class="bidang-form">
+            <label for="inputEmail">Alamat Email</label>
+            <input type="email" id="inputEmail" name="email" placeholder="nama@contoh.com" required>
+            <span class="pesan-galat" id="galatEmail" aria-live="polite"></span>
+          </div>
+          <div class="bidang-form">
+            <label for="inputPesan">Pesan</label>
+            <textarea id="inputPesan" name="pesan" rows="4" placeholder="Tuliskan pesan atau keperluan Anda..." required></textarea>
+            <span class="pesan-galat" id="galatPesan" aria-live="polite"></span>
+          </div>
+          <button type="submit" class="tombol">Kirim lewat Email</button>
+          <p class="status-form" id="statusForm" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dialogProyek" class="dialog-proyek" aria-labelledby="judulDialogProyek">
+    <div class="isi-dialog">
+      <div class="kepala-dialog">
+        <div>
+          <h3 id="judulDialogProyek"></h3>
+          <p class="tahun-kartu" id="tahunDialogProyek"></p>
+        </div>
+        <button type="button" class="tombol kecil sekunder" id="tutupDialogBtn" aria-label="Tutup detail proyek">Tutup</button>
+      </div>
+      <img id="gambarDialogProyek" class="gambar-kartu" src="" alt="" hidden>
+      <p id="deskripsiDialogProyek" class="deskripsi-kartu"></p>
+      <h4 class="subjudul-dialog">Fitur &amp; Pembelajaran Utama</h4>
+      <ul id="fiturDialogProyek" class="daftar-poin-dialog"></ul>
+      <h4 class="subjudul-dialog">Teknologi yang Digunakan</h4>
+      <ul id="teknologiDialogProyek" class="daftar-label"></ul>
+      <div class="tautan-kartu" id="tautanDialogProyek"></div>
+    </div>
+  </dialog>
+
+  <button type="button" class="tombol-atas" id="tombolAtas" aria-label="Kembali ke bagian atas halaman" hidden>
+    <span aria-hidden="true">↑</span>
+  </button>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+/* Struktur tata letak halaman dan titik pecah responsif (320px, 375px, 768px, 1024px, 1440px) */
+
+.bilah-atas {
+  position: sticky; top: 0; z-index: 15;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  min-height: var(--tinggi-bilah); padding: 8px var(--jarak-sisi);
+  background: var(--latar); border-bottom: var(--garis-putus);
+}
+.merek { font-family: var(--font-judul); font-size: 1.5rem; font-weight: 600; text-decoration: none; color: var(--aksen-tua); }
+
+.navigasi { display: flex; gap: 4px; }
+.navigasi a {
+  display: inline-flex; align-items: center; min-height: var(--target-sentuh); padding: 0 12px;
+  color: var(--teks); font-weight: 700; font-size: 0.95rem; text-decoration: none; border-radius: var(--sudut-penuh);
+}
+.navigasi a:hover { color: var(--aksen-tua); background: var(--aksen-muda); }
+.navigasi a[aria-current="location"] { color: var(--aksen-tua); text-decoration: underline 3px var(--aksen); text-underline-offset: 6px; }
+
+.utama {
+  position: relative; overflow-x: clip;
+  display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: 40px;
+  max-width: var(--lebar-maks); margin: 0 auto;
+  padding: clamp(44px, 7vh, 84px) var(--jarak-sisi) clamp(36px, 6vh, 64px);
+}
+.utama-teks { position: relative; z-index: 1; }
+.sapaan { margin: 0 0 6px; font-family: var(--font-aksen); font-size: 1.65rem; color: var(--aksen-tua); }
+.utama h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); }
+.utama-ringkasan { max-width: 52ch; margin: 16px 0 26px; font-size: 1.08rem; color: var(--teks-sekunder); }
+.baris-tombol { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.bagian { max-width: var(--lebar-maks); margin: 0 auto; padding: clamp(36px, 6vw, 68px) var(--jarak-sisi); }
+.bagian h2 { margin-bottom: 20px; font-size: clamp(1.65rem, 3.5vw, 2.2rem); }
+.bagian h2::after { content: ""; display: block; width: 64px; height: 6px; margin-top: 8px; border-radius: 6px; background: var(--aksen); }
+.pengantar-bagian { max-width: 65ch; margin: 0 0 24px; color: var(--teks-sekunder); }
+
+.dua-kolom { display: grid; grid-template-columns: 1.15fr 1fr; gap: 36px; align-items: start; }
+.dua-kolom p { max-width: 60ch; margin: 0 0 14px; }
+
+/* Titik pecah tablet dan laptop kecil (~1024px) */
+@media (max-width: 1024px) {
+  :root { --jarak-sisi: 5vw; }
+  .utama { grid-template-columns: 1.2fr 0.9fr; gap: 28px; }
+  .dua-kolom { grid-template-columns: 1fr 1fr; gap: 28px; }
+  .navigasi a { padding: 0 10px; font-size: 0.9rem; }
+}
+
+/* Titik pecah tablet potret dan ponsel (<= 768px) */
+@media (max-width: 768px) {
+  .utama, .dua-kolom { grid-template-columns: 1fr; }
+  .utama { gap: 28px; padding-top: 32px; }
+  .bingkai-foto { order: -1; }
+
+  .tombol-menu { display: inline-flex; }
+  .navigasi {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; gap: 0; padding: 6px 0 10px;
+    background: var(--latar); border-bottom: var(--garis-putus);
+  }
+  .navigasi.buka { display: flex; }
+  .navigasi a { min-height: 48px; padding: 0 var(--jarak-sisi); border-radius: 0; font-size: 1rem; }
+}
+
+/* Titik pecah ponsel kecil (320px - 420px) */
+@media (max-width: 420px) {
+  :root { --jarak-sisi: 4.5vw; }
+  .merek { font-size: 1.25rem; }
+  .tombol-menu { padding: 0 14px; }
+  .titik-tema { width: 32px; height: 32px; }
+  .titik-tema::before { inset: 5px; }
+}
