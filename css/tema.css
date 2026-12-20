@@ -1,9 +1,0 @@
-/* Pilihan warna website. Hanya mengganti nilai variabel dari base.css */
-:root[data-tema="lilac"] {
-  --krim: #faf6ff; --pink-muda: #ece2fb; --pink: #c9aef0; --pink-tua: #784bbc;
-  --lavender: #ffe3ee; --teks: #2f2447; --teks-lembut: #695f81;
-}
-:root[data-tema="peach"] {
-  --krim: #fff8f2; --pink-muda: #ffe6d6; --pink: #ffbf9c; --pink-tua: #a74b24;
-  --lavender: #fff1c9; --teks: #4a2f25; --teks-lembut: #7e6154;
-}
